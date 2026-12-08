@@ -69,6 +69,7 @@ test('repository catalog includes all listed plugins', async () => {
     '@local/dsh-archive-cleanup',
     '@local/dsh-open-in-app-fix',
     '@local/dsh-kiss-preset',
+    'dsh-rewind-plugin',
     'dsh-codex-subscription',
     'dsh-notify-me',
     'ds-harness-remote',
@@ -82,8 +83,9 @@ test('repository catalog includes all listed plugins', async () => {
   const index = renderIndex(manifest, { commit: manifest.commit, times: {} });
   const kissVersion = index.plugins.find(plugin => plugin.name === kiss.name).versions[0];
   assert.deepEqual(kissVersion.engines, {}, 'KISS does not inherit the catalog DSH range');
-  for (const name of ['dsh-notify-me', 'ds-harness-remote']) {
+  for (const name of ['dsh-rewind-plugin', 'dsh-notify-me', 'ds-harness-remote']) {
     const plugin = manifest.plugins.find(plugin => plugin.name === name);
+    assert.equal(plugin.tag, 'latest');
     const version = index.plugins.find(plugin => plugin.name === name).versions[0];
     assert.deepEqual(version.source, { type: 'npm' });
     for (const mode of ['local', 'remote']) {

@@ -1,6 +1,6 @@
 # DSH 插件（小毛毛熊）
 
-个人使用的 DSH 插件合集：6 个自制插件，以及来自上游的 Codex 订阅接入、通知提醒和 DSHarness Remote。KISS模式及其与官方 Standard 的能力对比见[预设说明](kiss-preset/README.md)。
+个人使用的 DSH 插件合集：6 个自制插件，以及对话回退、Codex 订阅接入、通知提醒和 DSHarness Remote 等第三方插件。KISS模式及其与官方 Standard 的能力对比见[预设说明](kiss-preset/README.md)。
 
 <!-- plugins:table:start -->
 | 插件 | 功能 | 版本 | 来源 |
@@ -9,6 +9,7 @@
 | [归档清理](archive-cleanup/README.md) | 在设置里一键永久删除已归档会话，释放磁盘空间。 | 1.1.1 | 本仓库 |
 | [VS Code 打开修复](open-in-app-fix/README.md) | 修复 Windows DSH 打开 VS Code / Insiders 工作区文件夹的问题。 | 1.0.0 | 本仓库 |
 | [KISS模式](kiss-preset/README.md) | 少约束、少干预，极简提速；保留实用工具与 Skills，让模型自主解决问题。 | 1.0.6 | 本仓库 |
+| [对话回退（Rewind）](https://github.com/SiriLee/dsh-rewind#readme) | 在原会话回退到较早的用户消息，可同时还原已跟踪的工作区文件。 | 0.26.0 | npm |
 | [Codex 订阅接入](https://github.com/WSL043/dsh-codex-subscription) | 使用 ChatGPT / Codex 订阅。 | 3.2.39 | npm |
 | [通知提醒](https://github.com/chromoany/dsh-notify-me#readme) | 需要你操作或后台回复完成时，发送系统通知和提示音，支持外部推送。 | 1.28.10 | npm |
 | [DSHarness Remote（远程访问）](https://github.com/liguobao/ds-harness-remote#readme) | 通过端到端加密连接，从 DSH Go、浏览器或另一台电脑访问这台 DeepSeek Harness 主机。 | 0.6.9 | npm |
@@ -42,6 +43,7 @@
 - 归档清理：`git+https://github.com/wooly99/dsh-plugins.git#7bd54dca9c7036302451b1e534fb54f12db668c6&path:/archive-cleanup`
 - VS Code 打开修复：`git+https://github.com/wooly99/dsh-plugins.git#7bd54dca9c7036302451b1e534fb54f12db668c6&path:/open-in-app-fix`
 - KISS模式：`git+https://github.com/wooly99/dsh-plugins.git#7bd54dca9c7036302451b1e534fb54f12db668c6&path:/kiss-preset`
+- 对话回退（Rewind）：`dsh-rewind-plugin@0.26.0`
 - Codex 订阅接入：`dsh-codex-subscription@3.2.39`
 - 通知提醒：`dsh-notify-me@1.28.10`
 - DSHarness Remote（远程访问）：`ds-harness-remote@0.6.9`

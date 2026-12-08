@@ -12,8 +12,8 @@
       "zh": "小毛毛熊的 DSH 插件"
     },
     "description": {
-      "en": "Personal DSH plugin collection: UI enhancements, archive cleanup, VS Code launch fix, KISS preset, Codex subscription, notifications, remote access, Windows autostart, and Antigravity chat and background tasks.",
-      "zh": "个人 DSH 插件合集：界面小增强、归档清理、VS Code 打开修复、KISS模式、Codex 订阅接入、通知提醒、远程访问、Windows 开机自启与 Antigravity 对话和后台任务。"
+      "en": "Personal DSH plugin collection: UI enhancements, archive cleanup, VS Code launch fix, KISS preset, conversation rewind, Codex subscription, notifications, remote access, Windows autostart, and Antigravity chat and background tasks.",
+      "zh": "个人 DSH 插件合集：界面小增强、归档清理、VS Code 打开修复、KISS模式、对话回退、Codex 订阅接入、通知提醒、远程访问、Windows 开机自启与 Antigravity 对话和后台任务。"
     },
     "categories": {
       "ui": {
@@ -148,6 +148,31 @@
         "预设",
         "极简",
         "提速"
+      ]
+    },
+    {
+      "source": "npm",
+      "package": "dsh-rewind-plugin",
+      "tag": "latest",
+      "version": "0.26.0",
+      "publishTimestamp": 1796104085,
+      "author": "SiriLee",
+      "homepage": "https://github.com/SiriLee/dsh-rewind#readme",
+      "category": "session",
+      "title": {
+        "en": "DSH Rewind",
+        "zh": "对话回退（Rewind）"
+      },
+      "summary": {
+        "en": "Rewind to an earlier user message without leaving the current session, with optional restoration of tracked workspace files.",
+        "zh": "在原会话回退到较早的用户消息，可同时还原已跟踪的工作区文件。"
+      },
+      "keywords": [
+        "rewind",
+        "undo",
+        "checkpoint",
+        "对话回退",
+        "文件还原"
       ]
     },
     {
