@@ -62,7 +62,7 @@ const README = [
   'tail'
 ].join('\n');
 
-test('repository catalog includes all eight listed plugins', async () => {
+test('repository catalog includes all listed plugins', async () => {
   const manifest = await loadManifest();
   assert.deepEqual(manifest.plugins.map(plugin => plugin.name), [
     '@local/dsh-ui-enhancements',
@@ -72,10 +72,11 @@ test('repository catalog includes all eight listed plugins', async () => {
     'dsh-codex-subscription',
     'dsh-notify-me',
     'ds-harness-remote',
-    '@local/dsh-desktop-autostart'
+    '@local/dsh-desktop-autostart',
+    '@local/dsh-antigravity-acp'
   ]);
   assert.deepEqual(Object.keys(manifest.market.categories), ['ui', 'session', 'preset', 'model', 'remote', 'system']);
-  assert.equal(specsOf(manifest, context()).length, 8);
+  assert.equal(specsOf(manifest, context()).length, manifest.plugins.length);
   const kiss = manifest.plugins.find(plugin => plugin.name === '@local/dsh-kiss-preset');
   assert.equal(kiss.dir, 'kiss-preset');
   const index = renderIndex(manifest, { commit: manifest.commit, times: {} });

@@ -2,7 +2,7 @@
   "$comment": "Single source of truth for this repo's plugin list. Run `node scripts/plugins.mjs index` after editing; never hand-edit market/index.json or the generated README blocks.",
   "profile": "desktop",
   "repository": "https://github.com/wooly99/dsh-plugins",
-  "commit": "a5529b80d13228dffe411cb597abf588b6a5c474",
+  "commit": "7bd54dca9c7036302451b1e534fb54f12db668c6",
   "engines": {
     "dsh": ">=0.2.1-rc.5 <0.3.0"
   },
@@ -12,8 +12,8 @@
       "zh": "小毛毛熊的 DSH 插件"
     },
     "description": {
-      "en": "Personal DSH plugin collection: UI enhancements, archive cleanup, VS Code launch fix, KISS preset, Codex subscription, notifications, remote access, and Windows autostart.",
-      "zh": "个人 DSH 插件合集：界面小增强、归档清理、VS Code 打开修复、KISS模式、Codex 订阅接入、通知提醒、远程访问与 Windows 开机自启。"
+      "en": "Personal DSH plugin collection: UI enhancements, archive cleanup, VS Code launch fix, KISS preset, Codex subscription, notifications, remote access, Windows autostart, and Antigravity chat and background tasks.",
+      "zh": "个人 DSH 插件合集：界面小增强、归档清理、VS Code 打开修复、KISS模式、Codex 订阅接入、通知提醒、远程访问、Windows 开机自启与 Antigravity 对话和后台任务。"
     },
     "categories": {
       "ui": {
@@ -246,6 +246,32 @@
         "startup",
         "开机",
         "自启"
+      ]
+    },
+    {
+      "source": "repo",
+      "dir": "antigravity-acp",
+      "category": "model",
+      "engines": {
+        "dsh": ">=0.2.2-rc.5 <0.3.0"
+      },
+      "title": {
+        "en": "Antigravity chat and background tasks",
+        "zh": "Antigravity 对话与后台任务"
+      },
+      "summary": {
+        "en": "Chat with Antigravity or delegate a background task through the signed-in agy CLI. See tool activity in DSH and DSH Go. Requires Full access.",
+        "zh": "用已登录的 agy 直接与 Antigravity 对话或委派后台任务，在 DSH 和 DSH Go 查看工具步骤。需要完全权限。"
+      },
+      "keywords": [
+        "antigravity",
+        "agy",
+        "ACP",
+        "Gemini",
+        "Neon",
+        "DSH Go",
+        "模型",
+        "后台任务"
       ]
     }
   ]

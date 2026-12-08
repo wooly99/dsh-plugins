@@ -6,8 +6,8 @@
     "zh": "小毛毛熊的 DSH 插件"
   },
   "description": {
-    "en": "Personal DSH plugin collection: UI enhancements, archive cleanup, VS Code launch fix, KISS preset, Codex subscription, notifications, remote access, and Windows autostart.",
-    "zh": "个人 DSH 插件合集：界面小增强、归档清理、VS Code 打开修复、KISS模式、Codex 订阅接入、通知提醒、远程访问与 Windows 开机自启。"
+    "en": "Personal DSH plugin collection: UI enhancements, archive cleanup, VS Code launch fix, KISS preset, Codex subscription, notifications, remote access, Windows autostart, and Antigravity chat and background tasks.",
+    "zh": "个人 DSH 插件合集：界面小增强、归档清理、VS Code 打开修复、KISS模式、Codex 订阅接入、通知提醒、远程访问、Windows 开机自启与 Antigravity 对话和后台任务。"
   },
   "metadata": {
     "categories": {
@@ -84,7 +84,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/wooly99/dsh-plugins.git",
-            "commit": "a5529b80d13228dffe411cb597abf588b6a5c474",
+            "commit": "7bd54dca9c7036302451b1e534fb54f12db668c6",
             "path": "ui-enhancements"
           },
           "engines": {
@@ -123,7 +123,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/wooly99/dsh-plugins.git",
-            "commit": "a5529b80d13228dffe411cb597abf588b6a5c474",
+            "commit": "7bd54dca9c7036302451b1e534fb54f12db668c6",
             "path": "archive-cleanup"
           },
           "engines": {
@@ -161,7 +161,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/wooly99/dsh-plugins.git",
-            "commit": "a5529b80d13228dffe411cb597abf588b6a5c474",
+            "commit": "7bd54dca9c7036302451b1e534fb54f12db668c6",
             "path": "open-in-app-fix"
           },
           "engines": {
@@ -200,7 +200,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/wooly99/dsh-plugins.git",
-            "commit": "a5529b80d13228dffe411cb597abf588b6a5c474",
+            "commit": "7bd54dca9c7036302451b1e534fb54f12db668c6",
             "path": "kiss-preset"
           },
           "engines": {}
@@ -331,8 +331,48 @@
           "source": {
             "type": "git",
             "url": "https://github.com/wooly99/dsh-plugins.git",
-            "commit": "a5529b80d13228dffe411cb597abf588b6a5c474",
+            "commit": "7bd54dca9c7036302451b1e534fb54f12db668c6",
             "path": "desktop-autostart"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@local/dsh-antigravity-acp",
+      "title": {
+        "en": "Antigravity chat and background tasks",
+        "zh": "Antigravity 对话与后台任务"
+      },
+      "description": {
+        "en": "Chat with Antigravity or delegate a background task through the signed-in agy CLI. See tool activity in DSH and DSH Go. Requires Full access.",
+        "zh": "用已登录的 agy 直接与 Antigravity 对话或委派后台任务，在 DSH 和 DSH Go 查看工具步骤。需要完全权限。"
+      },
+      "icon": "./icons/antigravity-acp.svg",
+      "metadata": {
+        "category": "model",
+        "keywords": [
+          "antigravity",
+          "agy",
+          "ACP",
+          "Gemini",
+          "Neon",
+          "DSH Go",
+          "模型",
+          "后台任务"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.3.5",
+          "publishTimestamp": 1796749368,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/wooly99/dsh-plugins.git",
+            "commit": "7bd54dca9c7036302451b1e534fb54f12db668c6",
+            "path": "antigravity-acp"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0"
