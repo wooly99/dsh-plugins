@@ -13,7 +13,7 @@
 | [Codex 订阅接入](https://github.com/WSL043/dsh-codex-subscription) | 使用 ChatGPT / Codex 订阅。 | 3.2.39 | npm |
 | [通知提醒](https://github.com/chromoany/dsh-notify-me#readme) | 需要你操作或后台回复完成时，发送系统通知和提示音，支持外部推送。 | 1.28.10 | npm |
 | [DSHarness Remote（远程访问）](https://github.com/liguobao/ds-harness-remote#readme) | 通过端到端加密连接，从 DSH Go、浏览器或另一台电脑访问这台 DeepSeek Harness 主机。 | 0.6.9 | npm |
-| [Windows 开机自启](desktop-autostart/README.md) | 首次安装自动开启随 Windows 10/11 登录启动，支持管理员模式。 | 1.0.2 | 本仓库 |
+| [Windows 开机自启](desktop-autostart/README.md) | 启用插件即开启 Windows 登录自启，停用即取消，支持管理员模式。 | 1.0.3 | 本仓库 |
 | [Antigravity 对话与后台任务](antigravity-acp/README.md) | 用已登录的 agy 直接与 Antigravity 对话或委派后台任务，在 DSH 和 DSH Go 查看工具步骤。需要完全权限。 | 0.3.5 | 本仓库 |
 <!-- plugins:table:end -->
 
@@ -39,21 +39,21 @@
 如果无法使用插件市场，打开「插件」→「添加插件」，按需粘贴下面的安装地址：
 
 <!-- plugins:specs:start -->
-- 界面小增强：`git+https://github.com/wooly99/dsh-plugins.git#7bd54dca9c7036302451b1e534fb54f12db668c6&path:/ui-enhancements`
-- 归档清理：`git+https://github.com/wooly99/dsh-plugins.git#7bd54dca9c7036302451b1e534fb54f12db668c6&path:/archive-cleanup`
-- VS Code 打开修复：`git+https://github.com/wooly99/dsh-plugins.git#7bd54dca9c7036302451b1e534fb54f12db668c6&path:/open-in-app-fix`
-- KISS模式：`git+https://github.com/wooly99/dsh-plugins.git#7bd54dca9c7036302451b1e534fb54f12db668c6&path:/kiss-preset`
+- 界面小增强：`git+https://github.com/wooly99/dsh-plugins.git#9c74b4d19dca7154187bcb977df4c3a1d232fadd&path:/ui-enhancements`
+- 归档清理：`git+https://github.com/wooly99/dsh-plugins.git#9c74b4d19dca7154187bcb977df4c3a1d232fadd&path:/archive-cleanup`
+- VS Code 打开修复：`git+https://github.com/wooly99/dsh-plugins.git#9c74b4d19dca7154187bcb977df4c3a1d232fadd&path:/open-in-app-fix`
+- KISS模式：`git+https://github.com/wooly99/dsh-plugins.git#9c74b4d19dca7154187bcb977df4c3a1d232fadd&path:/kiss-preset`
 - 对话回退（Rewind）：`dsh-rewind-plugin@0.26.0`
 - Codex 订阅接入：`dsh-codex-subscription@3.2.39`
 - 通知提醒：`dsh-notify-me@1.28.10`
 - DSHarness Remote（远程访问）：`ds-harness-remote@0.6.9`
-- Windows 开机自启：`git+https://github.com/wooly99/dsh-plugins.git#7bd54dca9c7036302451b1e534fb54f12db668c6&path:/desktop-autostart`
-- Antigravity 对话与后台任务：`git+https://github.com/wooly99/dsh-plugins.git#7bd54dca9c7036302451b1e534fb54f12db668c6&path:/antigravity-acp`
+- Windows 开机自启：`git+https://github.com/wooly99/dsh-plugins.git#9c74b4d19dca7154187bcb977df4c3a1d232fadd&path:/desktop-autostart`
+- Antigravity 对话与后台任务：`git+https://github.com/wooly99/dsh-plugins.git#9c74b4d19dca7154187bcb977df4c3a1d232fadd&path:/antigravity-acp`
 <!-- plugins:specs:end -->
 
 安装后按界面提示启用插件；如果提示需要重启，再重启 DSH。
 
-Windows 开机自启仅适用于 Windows 桌面版，首次安装后自动开启。可在「设置 → 通用 → 开机自启」关闭；如需卸载并取消自启，请先关闭开关。
+Windows 开机自启仅适用于 Windows 桌面版。本项目中的版本直接使用「插件」页的开关：启用即开启 Windows 登录自启，停用即取消。
 
 ## 更新与维护
 

@@ -2,7 +2,7 @@
   "$comment": "Single source of truth for this repo's plugin list. Run `node scripts/plugins.mjs index` after editing; never hand-edit market/index.json or the generated README blocks.",
   "profile": "desktop",
   "repository": "https://github.com/wooly99/dsh-plugins",
-  "commit": "7bd54dca9c7036302451b1e534fb54f12db668c6",
+  "commit": "9c74b4d19dca7154187bcb977df4c3a1d232fadd",
   "engines": {
     "dsh": ">=0.2.1-rc.5 <0.3.0"
   },
@@ -262,8 +262,8 @@
         "zh": "Windows 开机自启"
       },
       "summary": {
-        "en": "Start the DSH desktop app at Windows 10/11 sign-in, including as administrator. Enabled on first install.",
-        "zh": "首次安装自动开启随 Windows 10/11 登录启动，支持管理员模式。"
+        "en": "Enable the plugin to launch DSH at Windows sign-in; disable it to stop launch at sign-in. Supports administrator mode.",
+        "zh": "启用插件即开启 Windows 登录自启，停用即取消，支持管理员模式。"
       },
       "keywords": [
         "windows",

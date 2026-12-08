@@ -84,7 +84,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/wooly99/dsh-plugins.git",
-            "commit": "7bd54dca9c7036302451b1e534fb54f12db668c6",
+            "commit": "9c74b4d19dca7154187bcb977df4c3a1d232fadd",
             "path": "ui-enhancements"
           },
           "engines": {
@@ -123,7 +123,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/wooly99/dsh-plugins.git",
-            "commit": "7bd54dca9c7036302451b1e534fb54f12db668c6",
+            "commit": "9c74b4d19dca7154187bcb977df4c3a1d232fadd",
             "path": "archive-cleanup"
           },
           "engines": {
@@ -161,7 +161,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/wooly99/dsh-plugins.git",
-            "commit": "7bd54dca9c7036302451b1e534fb54f12db668c6",
+            "commit": "9c74b4d19dca7154187bcb977df4c3a1d232fadd",
             "path": "open-in-app-fix"
           },
           "engines": {
@@ -200,7 +200,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/wooly99/dsh-plugins.git",
-            "commit": "7bd54dca9c7036302451b1e534fb54f12db668c6",
+            "commit": "9c74b4d19dca7154187bcb977df4c3a1d232fadd",
             "path": "kiss-preset"
           },
           "engines": {}
@@ -342,8 +342,8 @@
         "zh": "Windows 开机自启"
       },
       "description": {
-        "en": "Start the DSH desktop app at Windows 10/11 sign-in, including as administrator. Enabled on first install.",
-        "zh": "首次安装自动开启随 Windows 10/11 登录启动，支持管理员模式。"
+        "en": "Enable the plugin to launch DSH at Windows sign-in; disable it to stop launch at sign-in. Supports administrator mode.",
+        "zh": "启用插件即开启 Windows 登录自启，停用即取消，支持管理员模式。"
       },
       "icon": "./icons/desktop-autostart.svg",
       "metadata": {
@@ -358,12 +358,12 @@
       },
       "versions": [
         {
-          "version": "1.0.2",
-          "publishTimestamp": 1795838844,
+          "version": "1.0.3",
+          "publishTimestamp": 1796761259,
           "source": {
             "type": "git",
             "url": "https://github.com/wooly99/dsh-plugins.git",
-            "commit": "7bd54dca9c7036302451b1e534fb54f12db668c6",
+            "commit": "9c74b4d19dca7154187bcb977df4c3a1d232fadd",
             "path": "desktop-autostart"
           },
           "engines": {
@@ -403,7 +403,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/wooly99/dsh-plugins.git",
-            "commit": "7bd54dca9c7036302451b1e534fb54f12db668c6",
+            "commit": "9c74b4d19dca7154187bcb977df4c3a1d232fadd",
             "path": "antigravity-acp"
           },
           "engines": {
