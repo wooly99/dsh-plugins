@@ -1,9 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
 $principal = [Security.Principal.WindowsPrincipal]::new($identity)
-if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-  throw 'Run this integration test as an administrator.'
-}
+$canTestAdmin = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 
 $tag = 'DSHAutostartTest-' + [guid]::NewGuid().ToString('N')
 $root = "Software\$tag"
@@ -12,8 +10,7 @@ $code = [IO.File]::ReadAllText((Join-Path $PSScriptRoot '../windows.ps1'))
 $code = $code.Replace("'DSH Desktop Autostart'", "'$tag'").Replace(
   'Software\Microsoft\Windows\CurrentVersion\Run', "$root\Run").Replace(
   'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run', "$root\Approval").Replace(
-  'Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers', "$root\Layers").Replace(
-  'Software\DSH\DesktopAutostart', "$root\Settings")
+  'Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers', "$root\Layers")
 $fixture = [scriptblock]::Create($code)
 $ordinaryCode = $code -replace '(?m)^\$isElevated = .+$', '$$isElevated = $false'
 $ordinary = [scriptblock]::Create($ordinaryCode)
@@ -40,23 +37,28 @@ function Assert-State($script, $mode, $expected) {
 $env:DSH_AUTOSTART_EXE = Join-Path $env:SystemRoot 'System32\notepad.exe'
 try {
   Assert-State $ordinary status @{ enabled = $false; adminMode = $false }
-  Assert-State $ordinary init @{ enabled = $true; adminMode = $false }
-  Write-FixtureValue Approval $tag ([byte[]]@(3, 0)) Binary
-  Assert-State $ordinary init @{ enabled = $false; adminMode = $false }
   Assert-State $ordinary on @{ enabled = $true; adminMode = $false }
-  $hkcu.DeleteSubKey("$root\Settings") # Simulate an upgrade from a version without a saved choice.
+  Write-FixtureValue Approval $tag ([byte[]]@(3, 0)) Binary
+  Assert-State $ordinary status @{ enabled = $false; adminMode = $false }
+  Assert-State $ordinary on @{ enabled = $true; adminMode = $false }
   Write-FixtureValue Layers $env:DSH_AUTOSTART_EXE '~ RUNASADMIN' String
-  Assert-State $ordinary status @{ enabled = $false; adminMode = $true; needsRepair = $true }
-  Assert-State $ordinary init @{ error = 'admin-required' }
-  Assert-State $fixture status @{ enabled = $false; adminMode = $true; needsRepair = $true }
+  Assert-State $ordinary status @{ enabled = $true; adminMode = $true; needsRepair = $true }
+  Assert-State $ordinary on @{ error = 'admin-required' }
+  Assert-State $ordinary off @{ enabled = $false; needsRepair = $false }
+  if (-not $canTestAdmin) {
+    'Windows registry startup checks passed; administrator task checks skipped'
+    return
+  }
+  Write-FixtureValue Run $tag ('"' + $env:DSH_AUTOSTART_EXE + '"') String
+  Assert-State $fixture status @{ enabled = $true; adminMode = $true; needsRepair = $true }
 
   try {
-    Assert-State $failing init @{}
+    Assert-State $failing on @{}
     throw 'Expected registration to fail'
   } catch { if ($_.Exception.Message -ne 'simulated registration failure') { throw } }
-  Assert-State $fixture status @{ enabled = $false; needsRepair = $true }
+  Assert-State $fixture status @{ enabled = $true; needsRepair = $true }
 
-  Assert-State $fixture init @{ enabled = $true; adminMode = $true; needsRepair = $false }
+  Assert-State $fixture on @{ enabled = $true; adminMode = $true; needsRepair = $false }
   $task = $folder.GetTask($taskName)
   $settings = $task.Definition.Settings
   if ($settings.DisallowStartIfOnBatteries -or $settings.StopIfGoingOnBatteries -or $settings.ExecutionTimeLimit -ne 'PT0S') {
@@ -69,7 +71,7 @@ try {
   Assert-State $fixture status @{ enabled = $false; adminMode = $true }
   Assert-State $fixture on @{ enabled = $true; adminMode = $true }
   Assert-State $fixture off @{ enabled = $false; needsRepair = $false }
-  Assert-State $fixture init @{ enabled = $false; needsRepair = $false }
+  Assert-State $fixture status @{ enabled = $false; needsRepair = $false }
   try {
     $null = $folder.GetTask($taskName)
     throw 'Test task still exists after disabling auto-start'

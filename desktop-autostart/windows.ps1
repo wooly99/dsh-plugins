@@ -3,14 +3,13 @@ $name = 'DSH Desktop Autostart'
 $runPath = 'Software\Microsoft\Windows\CurrentVersion\Run'
 $approvalPath = 'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'
 $layersPath = 'Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers'
-$settingsPath = 'Software\DSH\DesktopAutostart'
 $hkcu = [Microsoft.Win32.Registry]::CurrentUser
 $hklm = [Microsoft.Win32.Registry]::LocalMachine
 $exe = $env:DSH_AUTOSTART_EXE
 $workDir = [IO.Path]::GetDirectoryName($exe)
 $command = '"' + $exe + '"'
 $mode = $env:DSH_AUTOSTART_MODE
-if ($mode -notin 'init', 'status', 'on', 'off') { throw 'Invalid startup operation' }
+if ($mode -notin 'status', 'on', 'off') { throw 'Invalid startup operation' }
 
 $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
 $sid = $identity.User.Value
@@ -28,11 +27,6 @@ function Remove-Value($path) {
   $key = $hkcu.OpenSubKey($path, $true)
   if ($null -eq $key) { return }
   try { $key.DeleteValue($name, $false) } finally { $key.Dispose() }
-}
-
-if ($mode -eq 'init') {
-  # The first mount enables startup; later mounts respect the saved choice.
-  $mode = if (Read-Value $hkcu $settingsPath 'Configured') { 'status' } else { 'on' }
 }
 
 $wantsAdmin = $isElevated -or (
@@ -112,11 +106,7 @@ if ($mode -eq 'on' -and ($wantsAdmin -or $taskEnabled)) {
 $flag = Read-Value $hkcu $approvalPath $name
 $blocked = $flag -is [byte[]] -and $flag.Length -gt 0 -and ($flag[0] -band 1) -ne 0
 $legacyEnabled = (Read-Value $hkcu $runPath $name) -eq $command -and -not $blocked
-$enabled = $taskEnabled -or ($legacyEnabled -and -not $wantsAdmin)
-if ($mode -eq 'off' -or ($mode -eq 'on' -and $enabled)) {
-  $settings = $hkcu.CreateSubKey($settingsPath)
-  try { $settings.SetValue('Configured', 1, [Microsoft.Win32.RegistryValueKind]::DWord) } finally { $settings.Dispose() }
-}
+$enabled = $taskEnabled -or $legacyEnabled
 [ordered]@{
   enabled = $enabled
   adminMode = $taskEnabled -or $wantsAdmin

@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Windows launch at login",
-    "description": "Open DeepSeek Harness at Windows sign-in, including as administrator. Enabled on first install; turn it off in Settings → General."
+    "description": "Turn on to launch DSH at Windows sign-in, or turn off to stop. Supports administrator mode."
   }
 }
