@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Antigravity chat and background tasks",
+    "description": "Choose Antigravity in the composer to continue the same conversation with text, images and files. Or keep your current model and delegate a task with an in-chat activity card. Both modes use the signed-in local agy CLI and require Full access; CLI tool permissions are automatically allowed."
+  }
+}

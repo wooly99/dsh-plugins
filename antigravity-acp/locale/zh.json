@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Antigravity 对话与后台任务",
+    "description": "在输入框的模型菜单选择 Antigravity，直接接续本对话，发送文字、文件和图片。也可以不切模型，直接说「让 Antigravity 审一下」，在任务卡查看或停止。两种方式均使用本机已登录的 agy，要求完全权限；CLI 工具审批自动允许。"
+  }
+}
