@@ -209,7 +209,7 @@ window.__ModuleLoader__.load({
     // Component 3: split the native turn-tail preference without replacing the
     // card, its review sidebar, or the file-action child slot it owns.
     const DIFF_NS = 'ui-enhancements.turn-diff'
-    const SETTINGS_SLOT = 'settings.general.item'
+    const SETTINGS_SLOT = 'settings.general.group.display.item'
     const TAIL_SLOT = 'conversation.chat.turnTail'
     const DIFF_FIELD = 'showTurnCodeDiff'
 
@@ -305,7 +305,7 @@ window.__ModuleLoader__.load({
             return () => { offLegacy(); offDiff(); listeners.delete(listener) }
           },
         }
-        // DSH rc.5 exposes no filter for this one hook. Adapt only the built-in
+        // DSH 0.3.0-rc.2 exposes no filter for this one hook. Adapt only the built-in
         // entry's component, not its declaration, so the renderer still hands
         // it the authorized renderSlot and all original callbacks.
         const useShowCodeDiff = selector => selector(React.useSyncExternalStore(source.subscribe, source.getSnapshot))
@@ -356,7 +356,7 @@ window.__ModuleLoader__.load({
           }), `ui-enhancements: watch ${namespace}`)
         })
         mount('ui-enhancements-workspace-header', ['slots', 'locale'], installWorkspaceHeader)
-        mount('ui-enhancements-workspace-status', ['sessions', 'workspaces', 'uiSession', 'locale'], installCollapsedWorkspaceStatus)
+        mount('ui-enhancements-workspace-status', ['sessions', 'workspaces', 'uiSession', 'uiSession.sessionStatus', 'locale'], installCollapsedWorkspaceStatus)
         mount('ui-enhancements', ['slots', 'locale'], installTurnDiff)
       },
     }

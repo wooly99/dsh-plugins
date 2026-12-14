@@ -1,13 +1,13 @@
 {
   "name": "@local/dsh-ui-enhancements",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "type": "module",
   "description": "Three independently switchable UI enhancements for DeepSeek Harness",
-  "engines": { "dsh": ">=0.2.2-rc.5 <0.3.0" },
+  "engines": { "dsh": "^0.3.0-rc.2" },
   "dependencies": {
-    "@deepseek-ai/cordis-plugin-group": "~1.1.0",
-    "@deepseek-ai/schemastery": "~3.19.0"
+    "@deepseek-ai/cordis-plugin-group": "~1.2.0",
+    "@deepseek-ai/schemastery": "~3.20.0"
   },
   "exports": {
     ".": "./index.js",

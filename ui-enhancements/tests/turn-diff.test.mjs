@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { runInNewContext } from 'node:vm'
 
 const source = await readFile(new URL('../client.js', import.meta.url), 'utf8')
-const settings = 'settings.general.item'
+const settings = 'settings.general.group.display.item'
 const tail = 'conversation.chat.turnTail'
 const field = 'showTurnCodeDiff'
 

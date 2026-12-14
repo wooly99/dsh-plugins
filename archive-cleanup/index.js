@@ -8,7 +8,7 @@
  */
 import { readdir, rm, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { basename, dirname, isAbsolute, join } from 'node:path'
 
 export const PURGE_PATH = '/api/archive-cleanup.purge'
 export const STATUS_PATH = '/api/archive-cleanup.status'
@@ -82,16 +82,13 @@ function archivedIds(ctx) {
   return registry.archivedSessionIds.map(String).filter(id => SAFE_SESSION_ID.test(id))
 }
 
-async function persistedSessions(ctx) {
-  const persistence = ctx.get('sessionPersistence')
-  if (persistence === undefined) return undefined
-  return persistence.list()
-}
-
-async function sessionBytes(root, id) {
-  let total = 0
-  for (const directory of await sessionDirectories(root, id)) total += await directoryBytes(directory)
-  return total
+// Only use the active backend's listed artifact, never a same-named directory
+// found by scanning a different workspace or a fallback DSH home.
+function sessionDirectory({ header, location }) {
+  if (location?.kind !== 'jsonl' || !isAbsolute(location.path)) return undefined
+  const directory = dirname(location.path)
+  if (!SAFE_SESSION_ID.test(header.id) || basename(directory) !== header.id) return undefined
+  return directory
 }
 
 async function directoryBytes(directory) {
@@ -116,9 +113,17 @@ async function directoryBytes(directory) {
 
 async function archivedBytes(ctx, ids) {
   if (ids.length === 0) return 0
-  const roots = await existingSessionRoots(ctx)
+  const snapshots = await ctx.get('sessionPersistence').list()
+  const directories = new Set()
+  for (const root of snapshots) {
+    if (!ids.includes(root.header.id)) continue
+    for (const item of collectSubtree(snapshots, root)) {
+      const directory = sessionDirectory(item)
+      if (directory) directories.add(directory)
+    }
+  }
   let total = 0
-  for (const id of ids) for (const root of roots) total += await sessionBytes(root, id)
+  for (const directory of directories) total += await directoryBytes(directory)
   return total
 }
 
@@ -147,26 +152,19 @@ async function deleteOne(ctx, sessionId) {
   const persistence = ctx.get('sessionPersistence')
   const registry = ctx.get('workspaceRegistry')
   if (persistence === undefined) throw new Error('Session persistence is not mounted.')
-  const snapshots = await persistedSessions(ctx)
-  const rootSnapshot = snapshots?.find(snapshot => String(snapshot.header.id) === sessionId)
-  const ids = rootSnapshot === undefined ? [sessionId] : collectSubtree(snapshots, rootSnapshot).map(snapshot => String(snapshot.header.id))
-  if (await hasBlockingActivity(ctx, ids)) return undefined
-  const roots = await existingSessionRoots(ctx)
+  const snapshots = await persistence.list()
+  const root = snapshots.find(snapshot => snapshot.header.id === sessionId)
+  if (!root) return false
+  const subtree = collectSubtree(snapshots, root)
+  const ids = subtree.map(item => item.header.id)
+  const directories = subtree.map(sessionDirectory)
+  if (directories.includes(undefined)) return false
   let bytes = 0
-  let removedDirs = 0
-  for (const id of ids) {
-    for (const root of roots) {
-      bytes += await sessionBytes(root, id)
-      removedDirs += await deleteSessionFiles(root, id)
-    }
-  }
-  if (removedDirs === 0) {
-    if (rootSnapshot?.sizeBytes !== undefined || rootSnapshot?.eventCount !== undefined) return false
-    return false
-  }
-  for (const home of dshHomeCandidates()) {
-    for (const id of ids) await deleteProjectionCache(home, id).catch(() => {})
-  }
+  for (const directory of directories) bytes += await directoryBytes(directory)
+  if (await hasBlockingActivity(ctx, ids) || !archivedIds(ctx).includes(sessionId)) return undefined
+  for (const directory of directories) await rm(directory, { recursive: true, force: true, maxRetries: 3, retryDelay: 80 })
+  const home = process.env.DSH_HOME || join(homedir(), '.dsh')
+  for (const id of ids) await rm(join(home, PROJECTION_CACHE_DIR, `${id}.json`), { force: true }).catch(() => {})
   cancelOwnedJobs(ctx, ids)
   await removeSessionBoundRows(ctx, ids)
   for (const id of ids) {
@@ -268,65 +266,6 @@ async function removeSessionBoundRows(ctx, ids) {
       }
     }
   }
-}
-
-export async function sessionDirectories(root, id) {
-  const found = []
-  if (await isDirectory(join(root, id))) found.push(join(root, id))
-  let entries
-  try {
-    entries = await readdir(root, { withFileTypes: true })
-  } catch (error) {
-    if (error?.code === 'ENOENT') return found
-    throw error
-  }
-  for (const entry of entries) {
-    if (!entry.isDirectory() || entry.name === id) continue
-    const candidate = join(root, entry.name, id)
-    if (await isDirectory(candidate)) found.push(candidate)
-  }
-  return found
-}
-
-export async function deleteSessionFiles(root, id) {
-  const directories = await sessionDirectories(root, id)
-  for (const directory of directories) await rm(directory, { recursive: true, force: true, maxRetries: 3, retryDelay: 80 })
-  return directories.length
-}
-
-async function deleteProjectionCache(home, id) {
-  await rm(join(home, PROJECTION_CACHE_DIR, `${id}.json`), { force: true })
-}
-
-async function isDirectory(path) {
-  try {
-    return (await stat(path)).isDirectory()
-  } catch {
-    return false
-  }
-}
-
-async function existingSessionRoots(ctx) {
-  const roots = []
-  const persistence = ctx.get('sessionPersistence')
-  const configured = persistence?.root
-  if (typeof configured === 'string' && configured !== '') {
-    if (await isDirectory(configured)) roots.push(configured)
-    return roots
-  }
-  for (const home of dshHomeCandidates()) {
-    const root = join(home, 'sessions')
-    if (await isDirectory(root)) roots.push(root)
-  }
-  return roots
-}
-
-export function dshHomeCandidates() {
-  const homes = []
-  const configured = process.env.DSH_HOME
-  if (typeof configured === 'string' && configured.trim() !== '') homes.push(configured.trim())
-  homes.push(join(homedir(), '.dsh'))
-  return [...new Set(homes)]
 }
 
 function messageOf(error) {

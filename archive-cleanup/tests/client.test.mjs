@@ -23,7 +23,7 @@ async function browser(fetch) {
   })
   const t = (key, params = {}) => dictionaries[key].replace(/\{(\w+)\}/g, (_, name) => params[name])
   return {
-    render: () => rows['settings.general.item']({ t }),
+    render: () => rows['settings.general.group.data.item']({ t }),
     async mount() { for (const effect of effects.splice(0)) effect(); await new Promise(setImmediate) },
   }
 }

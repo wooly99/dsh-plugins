@@ -57,7 +57,7 @@ function fixture() {
   const workspaces = store({ items: [{ workspaceId: 'w', sessionIds: ['a'] }], archivedSessionIds: [] })
   const statuses = store(new Map()), language = store('zh'), dictionaries = {}, cleanups = []
   const ctx = {
-    sessions: { list: sessions }, workspaces: { list: workspaces }, uiSession: { sessionStatus: statuses },
+    sessions: { list: sessions }, workspaces: { list: workspaces }, uiSession: { sessionStatus: statuses }, 'uiSession.sessionStatus': statuses,
     configForms: { whileServed([ns], start) { if (ns === 'ui-enhancements-workspace-status') start(); return () => {} } },
     locale: {
       register(ns, values) { dictionaries[ns] = values; return () => { delete dictionaries[ns] } },

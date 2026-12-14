@@ -12,7 +12,7 @@ window.__ModuleLoader__.load({
       'row.button': '清理',
       'row.button.busy': '清理中…',
       'row.done': '已永久删除 {count} 个归档会话，释放 {size}。',
-      'row.done.skipped': '已删除 {count} 个，跳过 {skipped} 个正在使用中的会话。',
+      'row.done.skipped': '已删除 {count} 个，跳过 {skipped} 个正在使用或找不到日志的会话。',
       'row.error': '清理失败，请稍后重试。',
       'row.loading': '正在读取归档…',
       'row.loadError': '读取归档失败：{message}',
@@ -31,7 +31,7 @@ window.__ModuleLoader__.load({
       'row.button': 'Clean up',
       'row.button.busy': 'Cleaning…',
       'row.done': 'Permanently deleted {count} archived conversations and freed {size}.',
-      'row.done.skipped': 'Deleted {count}; skipped {skipped} conversations still in use.',
+      'row.done.skipped': 'Deleted {count}; skipped {skipped} conversations in use or missing logs.',
       'row.error': 'Cleanup failed. Try again.',
       'row.loading': 'Loading archived conversations…',
       'row.loadError': 'Could not load archives: {message}',
@@ -193,8 +193,8 @@ window.__ModuleLoader__.load({
       apply(ctx) {
         ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'archive-cleanup dictionaries')
         ctx.effect(() => installStyles(), 'archive-cleanup styles')
-        ctx.slots.inject('settings.general.item', () => ctx.slots.register({
-          name: 'settings.general.item',
+        ctx.slots.inject('settings.general.group.data.item', () => ctx.slots.register({
+          name: 'settings.general.group.data.item',
           id: 'archive-cleanup',
           order: 95,
           locale: NS,

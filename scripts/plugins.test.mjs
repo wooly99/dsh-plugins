@@ -67,14 +67,12 @@ test('repository catalog includes all listed plugins', async () => {
   assert.deepEqual(manifest.plugins.map(plugin => plugin.name), [
     '@local/dsh-ui-enhancements',
     '@local/dsh-archive-cleanup',
-    '@local/dsh-open-in-app-fix',
     '@local/dsh-kiss-preset',
     'dsh-rewind-plugin',
     'dsh-codex-subscription',
     'dsh-notify-me',
     'ds-harness-remote',
-    '@local/dsh-desktop-autostart',
-    '@local/dsh-antigravity-acp'
+    '@local/dsh-desktop-autostart'
   ]);
   assert.deepEqual(Object.keys(manifest.market.categories), ['ui', 'session', 'preset', 'model', 'remote', 'system']);
   assert.equal(specsOf(manifest, context()).length, manifest.plugins.length);
@@ -83,7 +81,7 @@ test('repository catalog includes all listed plugins', async () => {
   const index = renderIndex(manifest, { commit: manifest.commit, times: {} });
   const kissVersion = index.plugins.find(plugin => plugin.name === kiss.name).versions[0];
   assert.deepEqual(kissVersion.engines, {}, 'KISS does not inherit the catalog DSH range');
-  for (const name of ['dsh-rewind-plugin', 'dsh-notify-me', 'ds-harness-remote']) {
+  for (const name of ['dsh-rewind-plugin', 'dsh-codex-subscription', 'dsh-notify-me', 'ds-harness-remote']) {
     const plugin = manifest.plugins.find(plugin => plugin.name === name);
     assert.equal(plugin.tag, 'latest');
     const version = index.plugins.find(plugin => plugin.name === name).versions[0];
@@ -92,6 +90,12 @@ test('repository catalog includes all listed plugins', async () => {
       assert.equal(specOf(plugin, context({ mode })), `${name}@${plugin.version}`);
     }
   }
+});
+
+test('repo version requirements come from the package shipped to DSH', () => {
+  const manifest = normalizeManifest(raw(), dir => ({ ...readPackage(dir), engines: { dsh: '^0.3.0-rc.2', node: '>=22' } }));
+  const index = renderIndex(manifest, { commit: COMMIT, times: { one: 1 } });
+  assert.deepEqual(index.plugins[0].versions[0].engines, { dsh: '^0.3.0-rc.2' });
 });
 
 test('upstream Git entries keep their own pin in all install and market outputs', () => {

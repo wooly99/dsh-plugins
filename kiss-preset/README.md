@@ -2,16 +2,16 @@
 
 **少约束、少干预，极简提速。**
 
-以 DSH 0.2.2-rc.5 官方 Standard 为底，移除不必要的流程约束与任务编排，减少提示词干预和管理开销，让模型自主思考、直接解决问题。保留实用工具与 Skills，不额外规定解题套路。
+以 DSH 0.3.0-rc.2 官方 Standard 为底，移除不必要的流程约束与任务编排，减少提示词干预和管理开销，让模型自主思考、直接解决问题。保留实用工具与 Skills，不额外规定解题套路。
 
 ## 与官方 Standard 对比
 
-以下对比以 DSH **0.2.2-rc.5** 为验证基线，不是安装限制。升级 DSH 不会因版本号变化而停用 KISS；接口实际变化时再适配。保留项沿用官方参数，不增加人设或流程指令。两处宿主注入只在 KISS 的会话范围内调整。
+以下对比以 DSH **0.3.0-rc.2** 为验证基线，不是安装限制。升级 DSH 不会因版本号变化而停用 KISS；接口实际变化时再适配。保留项沿用官方参数，不增加人设或流程指令。两处宿主注入只在 KISS 的会话范围内调整。
 
 | 能力 | 官方 Standard | KISS模式 |
 |---|---|---|
 | 人设 | 官方编码 Agent 人设 | 完全相同，不加字 |
-| 文件读写、编辑、读图 | 保留 | 保留 |
+| 文件读写、编辑、`apply_patch`、读图 | 保留 | 保留 |
 | 文件名搜索、内容搜索 | 保留 | 保留 |
 | PowerShell / Bash | Windows 用 PowerShell，其他平台用 Bash | 相同 |
 | 后台任务与输出管理 | 保留 | 保留 |
@@ -22,7 +22,7 @@
 | 结构化提问 | 保留 | 保留 |
 | 网页搜索、网页抓取 | 保留 | 保留 |
 | 文件交付卡片 `present` | 保留 | 保留 |
-| 插件管理 | 保留 | 保留 |
+| 插件管理、只读运行时检查 `cordis_inspect` | 保留 | 保留 |
 | 已有 Figma、Playwright 等宿主 MCP | 可用 | 保持原配置 |
 | 子智能体、分叉、智能体通信 | 可用 | 移除 |
 | Workflow 编排 | 可用 | 移除 |
@@ -43,7 +43,7 @@ You are a coding agent powered by the {{model}} model.
 
 桌面版只省略 `app:web-surface`，不会关闭本地服务。工作目录、权限规则和 DSH 源码位置仍照常提供。
 
-KISS 不把四个内置 Office Skills 放进模型目录。需要官方编辑指引时，在消息里加 `/office-docx`、`/office-xlsx` 或 `/office-pptx`。普通编辑不依赖专用工具；需要渲染、格式转换或公式重算时，用 Standard 模式。
+KISS 不把内置 Office 技能放进模型目录。需要 Word、Excel 或 PowerPoint 编辑指引时，在消息里加 `/office`。普通编辑不依赖专用工具；需要渲染、格式转换或公式重算时，用 Standard 模式。
 
 ## 安装与使用
 
@@ -59,6 +59,6 @@ KISS 不把四个内置 Office Skills 放进模型目录。需要官方编辑指
 
 ## English
 
-A subtractive Standard preset for DSH 0.2.2-rc.5: fewer workflow constraints, less prompt interference and less orchestration overhead. Keep the official persona, practical tools, skills and workspace rules. Choose **KISS模式** in a new session. Install a published build from the repository's pinned spec, or add the local directory to test this checkout.
+A subtractive Standard preset for DSH 0.3.0-rc.2: fewer workflow constraints, less prompt interference and less orchestration overhead. Keep the official persona, practical tools, skills and workspace rules. Choose **KISS模式** in a new session. Install a published build from the repository's pinned spec, or add the local directory to test this checkout.
 
 On Desktop, KISS omits the Web GUI address and related prompt guidance. Bundled Office skills are available through explicit invocation but are not advertised to the model. The default preset, permissions and MCP connections are unchanged.

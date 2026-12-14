@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdir, mkdtemp, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
-import { apply, collectSubtree, deleteSessionFiles, dshHomeCandidates, purgeArchived } from '../index.js'
+import { apply, collectSubtree, purgeArchived } from '../index.js'
 
 const TARGET = 'session-00000000-0000-4000-8000-000000000001'
 const CHILD = 'session-00000000-0000-4000-8000-000000000002'
@@ -23,6 +23,12 @@ async function fixture(t) {
     await rm(base, { recursive: true, force: true })
   })
   const home = join(base, 'home')
+  const previous = process.env.DSH_HOME
+  process.env.DSH_HOME = home
+  t.after(() => {
+    if (previous === undefined) delete process.env.DSH_HOME
+    else process.env.DSH_HOME = previous
+  })
   const root = join(home, 'sessions')
   const cache = join(home, 'storages', 'session_projcache', 'sessions')
   await mkdir(cache, { recursive: true })
@@ -46,7 +52,8 @@ async function fixture(t) {
     list: () => [{ id: 'ws', sessionIds: [TARGET, CHILD, OTHER], detachSession: async id => used.detached.push(id) }],
     unarchiveSession: async id => { used.unarchived.push(id); const at = archived.indexOf(id); if (at >= 0) archived.splice(at, 1) },
   }
-  const persistence = { root, list: async () => snapshots }
+  for (const item of snapshots) item.location = { kind: 'jsonl', path: join(dir(item.header.id), 'session.v4.jsonl') }
+  const persistence = { list: async () => snapshots }
   const schedule = { catalog: async () => [{ id: 'task', sessionId: TARGET }], delete: async r => used.schedules.push(r.id) }
   const services = {
     workspaceRegistry: registry,
@@ -71,7 +78,6 @@ function post(route, body) {
 
 test('purge deletes only archived cold sessions with their subtree and metadata', async t => {
   const f = await fixture(t)
-  process.env.DSH_HOME = f.home
   apply(f.ctx)
   assert.ok(f.routes['/api/archive-cleanup.status'], 'status route registered')
   assert.ok(f.routes['/api/archive-cleanup.purge'], 'purge route registered')
@@ -84,6 +90,7 @@ test('purge deletes only archived cold sessions with their subtree and metadata'
   }))
   const statusBody = await status.json()
   assert.equal(statusBody.archived, 2)
+  assert.equal(statusBody.bytes, 300, 'include the archived subtree but not forks')
 
   const response = await post(f.routes['/api/archive-cleanup.purge'], {})
   const body = await response.json()
@@ -139,12 +146,15 @@ test('missing logs are skipped instead of failing the whole purge', async t => {
   assert.ok(body.skipped.some(entry => entry.reason === 'missing'))
 })
 
-test('subtree follows subagents only, and helpers stay exported', async t => {
+test('a mismatched or non-JSONL location skips the entire subtree', async t => {
   const f = await fixture(t)
-  const tree = collectSubtree(f.snapshots, f.snapshots[0])
-  assert.deepEqual(tree.map(item => item.header.id), [TARGET, CHILD])
-  assert.equal(await deleteSessionFiles(f.root, OTHER), 1)
-  assert.ok(dshHomeCandidates().length >= 1)
+  assert.deepEqual(collectSubtree(f.snapshots, f.snapshots[0]).map(item => item.header.id), [TARGET, CHILD])
+  for (const location of [f.snapshots[3].location, { kind: 'sqlite' }, undefined]) {
+    f.snapshots[1].location = location
+    const result = await purgeArchived(f.ctx, [TARGET])
+    assert.deepEqual(result.skipped, [{ id: TARGET, reason: 'missing' }])
+    for (const id of [TARGET, CHILD, OTHER]) assert.ok((await stat(f.dir(id))).isDirectory())
+  }
 })
 
 test('purgeArchived reports freed bytes for archived targets only', async t => {

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Archived Cleanup",
-    "description": "Permanently delete archived sessions from Settings to free disk space."
+    "title": "Archive cleanup",
+    "description": "Check archive size under Settings → General → Data management and confirm permanent deletion of inactive archived sessions."
   }
 }

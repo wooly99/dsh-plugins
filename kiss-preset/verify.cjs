@@ -27,7 +27,7 @@ assert.equal(row.id, 'preset-kiss');
 assert.equal(row.name, '@deepseek-ai/dsh-agent-preset');
 assert.equal(row.config.id, 'kiss');
 assert.equal(row.config.name, 'KISS模式');
-const removed = ['time-context', 'tool-schedule', 'command-goal', 'tool-goal', 'planning', 'delegation', 'tool-todo', 'tool-office', 'tool-plugin-market'];
+const removed = ['time-context', 'tool-schedule', 'command-goal', 'tool-goal', 'planning', 'delegation', 'tool-todo', 'tool-document', 'tool-plugin-market'];
 const expected = standard.config.plugins.filter(plugin => !removed.includes(plugin.id));
 const plugins = row.config.plugins;
 const contextRow = plugins.at(-1);
@@ -71,6 +71,8 @@ async function verifyContext() {
   assert.ok(manifest.files.includes('context.js'));
   const contextPlugin = require(contextRow.name);
   const ctx = new Context();
+  await ctx.plugin(hostRequire('@deepseek-ai/dsh-session-data-persisted').default).await();
+  await ctx.plugin(hostRequire('@deepseek-ai/dsh-session-projection').default).await();
   await ctx.plugin(SystemPrompt).await();
   await ctx.plugin(SkillRegistry).await();
   await ctx.plugin(hostRequire('@deepseek-ai/dsh-skill-office')).await();
@@ -95,7 +97,7 @@ async function verifyContext() {
       assert.equal(renderPrompt(assembly).includes('Web GUI guidance'), !hideUrl);
       const snapshot = renderContextSections(systemPrompt.refreshContext(assembly, { scope }));
       assert.deepEqual(snapshot.map(section => section.name), hideUrl ? ['harness:source'] : ['harness:source', 'app:web-surface']);
-      const officeNames = ['office', 'office-docx', 'office-pptx', 'office-xlsx'];
+      const officeNames = ['office'];
       const lookup = { cwd: __dirname, scope };
       assert.deepEqual((await skills.list(lookup)).filter(isModelInvocable).map(skill => skill.name),
         hideOffice ? ['other-skill'] : [...officeNames, 'other-skill']);

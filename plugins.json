@@ -3,17 +3,14 @@
   "profile": "desktop",
   "repository": "https://github.com/wooly99/dsh-plugins",
   "commit": "9c74b4d19dca7154187bcb977df4c3a1d232fadd",
-  "engines": {
-    "dsh": ">=0.2.1-rc.5 <0.3.0"
-  },
   "market": {
     "title": {
       "en": "xiaomaomaoxiong's DSH plugins",
       "zh": "小毛毛熊的 DSH 插件"
     },
     "description": {
-      "en": "Personal DSH plugin collection: UI enhancements, archive cleanup, VS Code launch fix, KISS preset, conversation rewind, Codex subscription, notifications, remote access, Windows autostart, and Antigravity chat and background tasks.",
-      "zh": "个人 DSH 插件合集：界面小增强、归档清理、VS Code 打开修复、KISS模式、对话回退、Codex 订阅接入、通知提醒、远程访问、Windows 开机自启与 Antigravity 对话和后台任务。"
+      "en": "Personal DSH plugin collection: UI enhancements, archive cleanup, KISS preset, conversation rewind, Codex subscription, notifications, remote access, and Windows autostart.",
+      "zh": "个人 DSH 插件合集：界面小增强、归档清理、KISS模式、对话回退、Codex 订阅接入、通知提醒、远程访问与 Windows 开机自启。"
     },
     "categories": {
       "ui": {
@@ -67,9 +64,6 @@
         "en": "One bundle with three independently switchable components: workspace labels, collapsed workspace status, and turn code changes.",
         "zh": "一个安装包，三个可分别启停的组件：会话工作区标记、折叠工作区状态、本轮代码差异。"
       },
-      "engines": {
-        "dsh": ">=0.2.2-rc.5 <0.3.0"
-      },
       "keywords": [
         "code diff",
         "代码差异",
@@ -104,27 +98,6 @@
         "归档",
         "清理",
         "会话"
-      ]
-    },
-    {
-      "source": "repo",
-      "dir": "open-in-app-fix",
-      "category": "ui",
-      "title": {
-        "en": "VS Code launch fix",
-        "zh": "VS Code 打开修复"
-      },
-      "summary": {
-        "en": "Fix opening workspace folders in VS Code / Insiders from Windows DSH.",
-        "zh": "修复 Windows DSH 打开 VS Code / Insiders 工作区文件夹的问题。"
-      },
-      "keywords": [
-        "vscode",
-        "insiders",
-        "windows",
-        "open in app",
-        "打开",
-        "修复"
       ]
     },
     {
@@ -254,9 +227,6 @@
       "source": "repo",
       "dir": "desktop-autostart",
       "category": "system",
-      "engines": {
-        "dsh": ">=0.2.2-rc.5 <0.3.0"
-      },
       "title": {
         "en": "Windows launch at login",
         "zh": "Windows 开机自启"
@@ -271,32 +241,6 @@
         "startup",
         "开机",
         "自启"
-      ]
-    },
-    {
-      "source": "repo",
-      "dir": "antigravity-acp",
-      "category": "model",
-      "engines": {
-        "dsh": ">=0.2.2-rc.5 <0.3.0"
-      },
-      "title": {
-        "en": "Antigravity chat and background tasks",
-        "zh": "Antigravity 对话与后台任务"
-      },
-      "summary": {
-        "en": "Chat with Antigravity or delegate a background task through the signed-in agy CLI. See tool activity in DSH and DSH Go. Requires Full access.",
-        "zh": "用已登录的 agy 直接与 Antigravity 对话或委派后台任务，在 DSH 和 DSH Go 查看工具步骤。需要完全权限。"
-      },
-      "keywords": [
-        "antigravity",
-        "agy",
-        "ACP",
-        "Gemini",
-        "Neon",
-        "DSH Go",
-        "模型",
-        "后台任务"
       ]
     }
   ]

@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-desktop-autostart",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
   "type": "module",
   "description": "Launch the DSH desktop app at Windows sign-in while this plugin is enabled",
@@ -10,7 +10,7 @@
     "./icon": "./icon.svg"
   },
   "files": ["index.js", "windows.ps1", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md"],
-  "engines": { "dsh": ">=0.2.2-rc.5 <0.3.0" },
+  "engines": { "dsh": ">=0.2.2-rc.5 <0.3.0-0 || ^0.3.0-rc.2" },
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml", "platforms": ["win32"] }
   }

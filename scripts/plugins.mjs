@@ -64,7 +64,8 @@ export function normalizeManifest(manifest, readPackage) {
         throw new Error(`${plugin.dir}: 读不到 package.json`);
       }
       if (pkg.dsh?.bundle?.patch === undefined) throw new Error(`${plugin.dir}/package.json 没有 dsh.bundle.patch，不是 DSH 组合包`);
-      resolved = { ...plugin, name: pkg.name, version: pkg.version, icon: plugin.icon ?? 'icon.svg' };
+      const engines = pkg.engines?.dsh ? { dsh: pkg.engines.dsh } : plugin.engines;
+      resolved = { ...plugin, name: pkg.name, version: pkg.version, engines, icon: plugin.icon ?? 'icon.svg' };
     } else {
       throw new Error(`plugins.json: 未知 source ${JSON.stringify(plugin.source)}`);
     }

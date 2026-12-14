@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-kiss-preset",
-  "version": "1.0.6",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "KISS模式：少约束、少干预，极简提速，让模型自主思考、直接解决问题。",
