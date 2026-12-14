@@ -2,7 +2,7 @@
   "$comment": "Single source of truth for this repo's plugin list. Run `node scripts/plugins.mjs index` after editing; never hand-edit market/index.json or the generated README blocks.",
   "profile": "desktop",
   "repository": "https://github.com/wooly99/dsh-plugins",
-  "commit": "9c74b4d19dca7154187bcb977df4c3a1d232fadd",
+  "commit": "7116d46893f41723cfc893a631bcaa83a469d46e",
   "market": {
     "title": {
       "en": "xiaomaomaoxiong's DSH plugins",
@@ -152,8 +152,8 @@
       "source": "npm",
       "package": "dsh-codex-subscription",
       "tag": "latest",
-      "version": "3.3.0",
-      "publishTimestamp": 1797022091,
+      "version": "3.3.1",
+      "publishTimestamp": 1797234309,
       "homepage": "https://github.com/WSL043/dsh-codex-subscription",
       "category": "model",
       "title": {

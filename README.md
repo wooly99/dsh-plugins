@@ -1,20 +1,18 @@
 # DSH 插件（小毛毛熊）
 
-个人使用的 DSH 插件合集：6 个自制插件，以及对话回退、Codex 订阅接入、通知提醒和 DSHarness Remote 等第三方插件。KISS模式及其与官方 Standard 的能力对比见[预设说明](kiss-preset/README.md)。
+个人使用的 DSH 插件合集：4 个自制插件，以及对话回退、Codex 订阅接入、通知提醒和 DSHarness Remote 等第三方插件。KISS模式及其与官方 Standard 的能力对比见[预设说明](kiss-preset/README.md)。
 
 <!-- plugins:table:start -->
 | 插件 | 功能 | 版本 | 来源 |
 |---|---|---|---|
-| [界面小增强](ui-enhancements/README.md) | 一个安装包，三个可分别启停的组件：会话工作区标记、折叠工作区状态、本轮代码差异。 | 1.4.0 | 本仓库 |
-| [归档清理](archive-cleanup/README.md) | 在设置里一键永久删除已归档会话，释放磁盘空间。 | 1.1.1 | 本仓库 |
-| [VS Code 打开修复](open-in-app-fix/README.md) | 修复 Windows DSH 打开 VS Code / Insiders 工作区文件夹的问题。 | 1.0.0 | 本仓库 |
-| [KISS模式](kiss-preset/README.md) | 少约束、少干预，极简提速；保留实用工具与 Skills，让模型自主解决问题。 | 1.0.6 | 本仓库 |
+| [界面小增强](ui-enhancements/README.md) | 一个安装包，三个可分别启停的组件：会话工作区标记、折叠工作区状态、本轮代码差异。 | 1.5.0 | 本仓库 |
+| [归档清理](archive-cleanup/README.md) | 在设置里一键永久删除已归档会话，释放磁盘空间。 | 1.2.0 | 本仓库 |
+| [KISS模式](kiss-preset/README.md) | 少约束、少干预，极简提速；保留实用工具与 Skills，让模型自主解决问题。 | 1.1.0 | 本仓库 |
 | [对话回退（Rewind）](https://github.com/SiriLee/dsh-rewind#readme) | 在原会话回退到较早的用户消息，可同时还原已跟踪的工作区文件。 | 0.28.0 | npm |
-| [Codex 订阅接入](https://github.com/WSL043/dsh-codex-subscription) | 使用 ChatGPT / Codex 订阅。 | 3.3.0 | npm |
+| [Codex 订阅接入](https://github.com/WSL043/dsh-codex-subscription) | 使用 ChatGPT / Codex 订阅。 | 3.3.1 | npm |
 | [通知提醒](https://github.com/chromoany/dsh-notify-me#readme) | 需要你操作或后台回复完成时，发送系统通知和提示音，支持外部推送。 | 1.28.11 | npm |
 | [DSHarness Remote（远程访问）](https://github.com/liguobao/ds-harness-remote#readme) | 通过端到端加密连接，从 DSH Go、浏览器或另一台电脑访问这台 DeepSeek Harness 主机。 | 0.6.11 | npm |
-| [Windows 开机自启](desktop-autostart/README.md) | 启用插件即开启 Windows 登录自启，停用即取消，支持管理员模式。 | 1.0.3 | 本仓库 |
-| [Antigravity 对话与后台任务](antigravity-acp/README.md) | 用已登录的 agy 直接与 Antigravity 对话或委派后台任务，在 DSH 和 DSH Go 查看工具步骤。需要完全权限。 | 0.3.5 | 本仓库 |
+| [Windows 开机自启](desktop-autostart/README.md) | 启用插件即开启 Windows 登录自启，停用即取消，支持管理员模式。 | 1.0.4 | 本仓库 |
 <!-- plugins:table:end -->
 
 ## 安装
@@ -39,16 +37,14 @@
 如果无法使用插件市场，打开「插件」→「添加插件」，按需粘贴下面的安装地址：
 
 <!-- plugins:specs:start -->
-- 界面小增强：`git+https://github.com/wooly99/dsh-plugins.git#9c74b4d19dca7154187bcb977df4c3a1d232fadd&path:/ui-enhancements`
-- 归档清理：`git+https://github.com/wooly99/dsh-plugins.git#9c74b4d19dca7154187bcb977df4c3a1d232fadd&path:/archive-cleanup`
-- VS Code 打开修复：`git+https://github.com/wooly99/dsh-plugins.git#9c74b4d19dca7154187bcb977df4c3a1d232fadd&path:/open-in-app-fix`
-- KISS模式：`git+https://github.com/wooly99/dsh-plugins.git#9c74b4d19dca7154187bcb977df4c3a1d232fadd&path:/kiss-preset`
+- 界面小增强：`git+https://github.com/wooly99/dsh-plugins.git#7116d46893f41723cfc893a631bcaa83a469d46e&path:/ui-enhancements`
+- 归档清理：`git+https://github.com/wooly99/dsh-plugins.git#7116d46893f41723cfc893a631bcaa83a469d46e&path:/archive-cleanup`
+- KISS模式：`git+https://github.com/wooly99/dsh-plugins.git#7116d46893f41723cfc893a631bcaa83a469d46e&path:/kiss-preset`
 - 对话回退（Rewind）：`dsh-rewind-plugin@0.28.0`
-- Codex 订阅接入：`dsh-codex-subscription@3.3.0`
+- Codex 订阅接入：`dsh-codex-subscription@3.3.1`
 - 通知提醒：`dsh-notify-me@1.28.11`
 - DSHarness Remote（远程访问）：`ds-harness-remote@0.6.11`
-- Windows 开机自启：`git+https://github.com/wooly99/dsh-plugins.git#9c74b4d19dca7154187bcb977df4c3a1d232fadd&path:/desktop-autostart`
-- Antigravity 对话与后台任务：`git+https://github.com/wooly99/dsh-plugins.git#9c74b4d19dca7154187bcb977df4c3a1d232fadd&path:/antigravity-acp`
+- Windows 开机自启：`git+https://github.com/wooly99/dsh-plugins.git#7116d46893f41723cfc893a631bcaa83a469d46e&path:/desktop-autostart`
 <!-- plugins:specs:end -->
 
 安装后按界面提示启用插件；如果提示需要重启，再重启 DSH。
@@ -71,4 +67,4 @@ Windows 开机自启仅适用于 Windows 桌面版。本项目中的版本直接
 
 从固定 Git 提交安装的插件，可在「发现」刷新并点击「更新」。从本地链接切换到远程版时，先卸载本地版，再安装远程版。
 
-测试：`node --test scripts/plugins.test.mjs ui-enhancements/tests/*.test.mjs archive-cleanup/tests/*.test.mjs open-in-app-fix/tests/*.test.mjs desktop-autostart/tests/*.test.mjs`。
+测试：`node --test scripts/plugins.test.mjs ui-enhancements/tests/*.test.mjs archive-cleanup/tests/*.test.mjs desktop-autostart/tests/*.test.mjs`。
