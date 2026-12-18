@@ -10,7 +10,7 @@
 | [KISS模式](kiss-preset/README.md) | 少约束、少干预，极简提速；保留实用工具与 Skills，让模型自主解决问题。 | 1.1.0 | 本仓库 |
 | [对话回退（Rewind）](https://github.com/SiriLee/dsh-rewind#readme) | 在原会话回退到较早的用户消息，可同时还原已跟踪的工作区文件。 | 0.28.1 | npm |
 | [Codex 订阅接入](https://github.com/WSL043/dsh-codex-subscription) | 使用 ChatGPT / Codex 订阅。 | 3.4.0 | npm |
-| [通知提醒](https://github.com/chromoany/dsh-notify-me#readme) | 需要你操作或后台回复完成时，发送系统通知和提示音，支持外部推送。 | 1.28.13 | npm |
+| [通知提醒](https://github.com/chromoany/dsh-notify-me#readme) | 需要你操作或后台回复完成时，发送系统通知和提示音，支持外部推送。 | 1.28.14 | npm |
 | [DSHarness Remote（远程访问）](https://github.com/liguobao/ds-harness-remote#readme) | 通过端到端加密连接，从 DSH Go、浏览器或另一台电脑访问这台 DeepSeek Harness 主机。 | 0.6.11 | npm |
 | [Windows 开机自启](desktop-autostart/README.md) | 启用插件即开启 Windows 登录自启，停用即取消，支持管理员模式。 | 1.0.4 | 本仓库 |
 <!-- plugins:table:end -->
@@ -42,7 +42,7 @@
 - KISS模式：`git+https://github.com/wooly99/dsh-plugins.git#7116d46893f41723cfc893a631bcaa83a469d46e&path:/kiss-preset`
 - 对话回退（Rewind）：`dsh-rewind-plugin@0.28.1`
 - Codex 订阅接入：`dsh-codex-subscription@3.4.0`
-- 通知提醒：`dsh-notify-me@1.28.13`
+- 通知提醒：`dsh-notify-me@1.28.14`
 - DSHarness Remote（远程访问）：`ds-harness-remote@0.6.11`
 - Windows 开机自启：`git+https://github.com/wooly99/dsh-plugins.git#7116d46893f41723cfc893a631bcaa83a469d46e&path:/desktop-autostart`
 <!-- plugins:specs:end -->
