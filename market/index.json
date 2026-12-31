@@ -6,8 +6,8 @@
     "zh": "小毛毛熊的 DSH 插件"
   },
   "description": {
-    "en": "Personal DSH plugin collection: UI enhancements, archive cleanup, KISS preset, conversation rewind, Codex subscription, notifications, remote access, and Windows autostart.",
-    "zh": "个人 DSH 插件合集：界面小增强、归档清理、KISS模式、对话回退、Codex 订阅接入、通知提醒、远程访问与 Windows 开机自启。"
+    "en": "Personal DSH plugin collection: UI enhancements, KISS preset, conversation rewind, Codex subscription, notifications, remote access, and Windows autostart.",
+    "zh": "个人 DSH 插件合集：界面小增强、KISS模式、对话回退、Codex 订阅接入、通知提醒、远程访问与 Windows 开机自启。"
   },
   "metadata": {
     "categories": {
@@ -79,55 +79,16 @@
       },
       "versions": [
         {
-          "version": "1.5.0",
-          "publishTimestamp": 1797264993,
+          "version": "1.6.0",
+          "publishTimestamp": 1798742552,
           "source": {
             "type": "git",
             "url": "https://github.com/wooly99/dsh-plugins.git",
-            "commit": "7116d46893f41723cfc893a631bcaa83a469d46e",
+            "commit": "322114696a1665d2264547b211a0d47f0409aaed",
             "path": "ui-enhancements"
           },
           "engines": {
-            "dsh": "^0.3.0-rc.2"
-          }
-        }
-      ]
-    },
-    {
-      "name": "@local/dsh-archive-cleanup",
-      "title": {
-        "en": "Archive cleanup",
-        "zh": "归档清理"
-      },
-      "description": {
-        "en": "Permanently delete archived sessions from settings to free disk space.",
-        "zh": "在设置里一键永久删除已归档会话，释放磁盘空间。"
-      },
-      "icon": "./icons/archive-cleanup.svg",
-      "metadata": {
-        "category": "session",
-        "keywords": [
-          "archive",
-          "cleanup",
-          "delete session",
-          "disk space",
-          "归档",
-          "清理",
-          "会话"
-        ]
-      },
-      "versions": [
-        {
-          "version": "1.2.0",
-          "publishTimestamp": 1797264993,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/wooly99/dsh-plugins.git",
-            "commit": "7116d46893f41723cfc893a631bcaa83a469d46e",
-            "path": "archive-cleanup"
-          },
-          "engines": {
-            "dsh": "^0.3.0-rc.2"
+            "dsh": "^0.4.0-rc.2"
           }
         }
       ]
@@ -157,12 +118,12 @@
       },
       "versions": [
         {
-          "version": "1.1.0",
-          "publishTimestamp": 1797264993,
+          "version": "1.2.0",
+          "publishTimestamp": 1798742552,
           "source": {
             "type": "git",
             "url": "https://github.com/wooly99/dsh-plugins.git",
-            "commit": "7116d46893f41723cfc893a631bcaa83a469d46e",
+            "commit": "322114696a1665d2264547b211a0d47f0409aaed",
             "path": "kiss-preset"
           },
           "engines": {}
@@ -193,8 +154,8 @@
       },
       "versions": [
         {
-          "version": "0.30.2",
-          "publishTimestamp": 1798605813,
+          "version": "0.30.3",
+          "publishTimestamp": 1798722555,
           "source": {
             "type": "npm"
           }
@@ -257,8 +218,8 @@
       },
       "versions": [
         {
-          "version": "1.29.0",
-          "publishTimestamp": 1798709681,
+          "version": "1.29.1",
+          "publishTimestamp": 1798721089,
           "source": {
             "type": "npm"
           }
@@ -320,16 +281,16 @@
       },
       "versions": [
         {
-          "version": "1.0.4",
-          "publishTimestamp": 1797264993,
+          "version": "1.1.0",
+          "publishTimestamp": 1798742552,
           "source": {
             "type": "git",
             "url": "https://github.com/wooly99/dsh-plugins.git",
-            "commit": "7116d46893f41723cfc893a631bcaa83a469d46e",
+            "commit": "322114696a1665d2264547b211a0d47f0409aaed",
             "path": "desktop-autostart"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0 || ^0.3.0-rc.2"
+            "dsh": "^0.4.0-rc.2"
           }
         }
       ]

@@ -5,14 +5,13 @@
 <!-- plugins:table:start -->
 | 插件 | 功能 | 版本 | 来源 |
 |---|---|---|---|
-| [界面小增强](ui-enhancements/README.md) | 一个安装包，三个可分别启停的组件：会话工作区标记、折叠工作区状态、本轮代码差异。 | 1.5.0 | 本仓库 |
-| [归档清理](archive-cleanup/README.md) | 在设置里一键永久删除已归档会话，释放磁盘空间。 | 1.2.0 | 本仓库 |
-| [KISS模式](kiss-preset/README.md) | 少约束、少干预，极简提速；保留实用工具与 Skills，让模型自主解决问题。 | 1.1.0 | 本仓库 |
-| [对话回退（Rewind）](https://github.com/SiriLee/dsh-rewind#readme) | 在原会话回退到较早的用户消息，可同时还原已跟踪的工作区文件。 | 0.30.2 | npm |
+| [界面小增强](ui-enhancements/README.md) | 一个安装包，三个可分别启停的组件：会话工作区标记、折叠工作区状态、本轮代码差异。 | 1.6.0 | 本仓库 |
+| [KISS模式](kiss-preset/README.md) | 少约束、少干预，极简提速；保留实用工具与 Skills，让模型自主解决问题。 | 1.2.0 | 本仓库 |
+| [对话回退（Rewind）](https://github.com/SiriLee/dsh-rewind#readme) | 在原会话回退到较早的用户消息，可同时还原已跟踪的工作区文件。 | 0.30.3 | npm |
 | [Codex 订阅接入](https://github.com/WSL043/dsh-codex-subscription) | 使用 ChatGPT / Codex 订阅。 | 3.7.2 | npm |
-| [通知提醒](https://github.com/chromoany/dsh-notify-me#readme) | 需要你操作或后台回复完成时，发送系统通知和提示音，支持外部推送。 | 1.29.0 | npm |
+| [通知提醒](https://github.com/chromoany/dsh-notify-me#readme) | 需要你操作或后台回复完成时，发送系统通知和提示音，支持外部推送。 | 1.29.1 | npm |
 | [DSHarness Remote（远程访问）](https://github.com/liguobao/ds-harness-remote#readme) | 通过端到端加密连接，从 DSH Go、浏览器或另一台电脑访问这台 DeepSeek Harness 主机。 | 0.6.13 | npm |
-| [Windows 开机自启](desktop-autostart/README.md) | 启用插件即开启 Windows 登录自启，停用即取消，支持管理员模式。 | 1.0.4 | 本仓库 |
+| [Windows 开机自启](desktop-autostart/README.md) | 启用插件即开启 Windows 登录自启，停用即取消，支持管理员模式。 | 1.1.0 | 本仓库 |
 <!-- plugins:table:end -->
 
 ## 安装
@@ -37,14 +36,13 @@
 如果无法使用插件市场，打开「插件」→「添加插件」，按需粘贴下面的安装地址：
 
 <!-- plugins:specs:start -->
-- 界面小增强：`git+https://github.com/wooly99/dsh-plugins.git#7116d46893f41723cfc893a631bcaa83a469d46e&path:/ui-enhancements`
-- 归档清理：`git+https://github.com/wooly99/dsh-plugins.git#7116d46893f41723cfc893a631bcaa83a469d46e&path:/archive-cleanup`
-- KISS模式：`git+https://github.com/wooly99/dsh-plugins.git#7116d46893f41723cfc893a631bcaa83a469d46e&path:/kiss-preset`
-- 对话回退（Rewind）：`dsh-rewind-plugin@0.30.2`
+- 界面小增强：`git+https://github.com/wooly99/dsh-plugins.git#322114696a1665d2264547b211a0d47f0409aaed&path:/ui-enhancements`
+- KISS模式：`git+https://github.com/wooly99/dsh-plugins.git#322114696a1665d2264547b211a0d47f0409aaed&path:/kiss-preset`
+- 对话回退（Rewind）：`dsh-rewind-plugin@0.30.3`
 - Codex 订阅接入：`dsh-codex-subscription@3.7.2`
-- 通知提醒：`dsh-notify-me@1.29.0`
+- 通知提醒：`dsh-notify-me@1.29.1`
 - DSHarness Remote（远程访问）：`ds-harness-remote@0.6.13`
-- Windows 开机自启：`git+https://github.com/wooly99/dsh-plugins.git#7116d46893f41723cfc893a631bcaa83a469d46e&path:/desktop-autostart`
+- Windows 开机自启：`git+https://github.com/wooly99/dsh-plugins.git#322114696a1665d2264547b211a0d47f0409aaed&path:/desktop-autostart`
 <!-- plugins:specs:end -->
 
 安装后按界面提示启用插件；如果提示需要重启，再重启 DSH。
