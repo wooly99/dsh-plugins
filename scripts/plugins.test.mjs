@@ -66,7 +66,6 @@ test('repository catalog includes all listed plugins', async () => {
   const manifest = await loadManifest();
   assert.deepEqual(manifest.plugins.map(plugin => plugin.name), [
     '@local/dsh-ui-enhancements',
-    '@local/dsh-archive-cleanup',
     '@local/dsh-kiss-preset',
     'dsh-rewind-plugin',
     'dsh-codex-subscription',

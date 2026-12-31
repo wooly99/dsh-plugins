@@ -245,15 +245,15 @@ window.__ModuleLoader__.load({
 
       ctx.effect(() => ctx.locale.register(DIFF_NS, {
         zh: {
-          'advanced.title': '显示高级代码工作视图',
-          'advanced.description': '显示轨迹，并提供完整的 Agent 预设选项。',
+          'advanced.title': '显示代码工作视图',
+          'advanced.description': '显示轨迹，并可选择完整的 Agent 预设。',
           'diff.title': '显示本轮代码差异',
           'diff.description': '在每轮回复结束后显示变更文件，点击文件可查看差异。',
           'developerTools.error': '保存失败，请重试',
         },
         en: {
-          'advanced.title': 'Show advanced coding view',
-          'advanced.description': 'Show the trajectory and the full list of Agent presets.',
+          'advanced.title': 'Show coding view',
+          'advanced.description': 'Show the trajectory and the full Agent preset selector.',
           'diff.title': 'Show code changes for each turn',
           'diff.description': 'Show changed files after a turn. Select a file to review its diff.',
           'developerTools.error': 'Could not save. Please try again.',
@@ -356,7 +356,7 @@ window.__ModuleLoader__.load({
           }), `ui-enhancements: watch ${namespace}`)
         })
         mount('ui-enhancements-workspace-header', ['slots', 'locale'], installWorkspaceHeader)
-        mount('ui-enhancements-workspace-status', ['sessions', 'workspaces', 'uiSession', 'uiSession.sessionStatus', 'locale'], installCollapsedWorkspaceStatus)
+        mount('ui-enhancements-workspace-status', ['sessions', 'workspaces', 'uiSession', 'uiSession:sessionStatus', 'locale'], installCollapsedWorkspaceStatus)
         mount('ui-enhancements', ['slots', 'locale'], installTurnDiff)
       },
     }

@@ -101,7 +101,7 @@ for (const enabled of [false, true]) {
     assert.equal(ui.read(), enabled)
     assert.deepEqual(ui.diff.writes, [[field, enabled, 3]])
     const advanced = ui.advancedRow(), independent = ui.diffRow()
-    assert.equal(ui.title(advanced), '显示高级代码工作视图')
+    assert.equal(ui.title(advanced), '显示代码工作视图')
     assert.equal(ui.title(independent), '显示本轮代码差异')
     assert.equal(independent.options.order, advanced.options.order + 1)
     await advanced.inject().setEnabled(!enabled)

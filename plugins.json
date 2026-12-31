@@ -9,8 +9,8 @@
       "zh": "小毛毛熊的 DSH 插件"
     },
     "description": {
-      "en": "Personal DSH plugin collection: UI enhancements, archive cleanup, KISS preset, conversation rewind, Codex subscription, notifications, remote access, and Windows autostart.",
-      "zh": "个人 DSH 插件合集：界面小增强、归档清理、KISS模式、对话回退、Codex 订阅接入、通知提醒、远程访问与 Windows 开机自启。"
+      "en": "Personal DSH plugin collection: UI enhancements, KISS preset, conversation rewind, Codex subscription, notifications, remote access, and Windows autostart.",
+      "zh": "个人 DSH 插件合集：界面小增强、KISS模式、对话回退、Codex 订阅接入、通知提醒、远程访问与 Windows 开机自启。"
     },
     "categories": {
       "ui": {
@@ -76,28 +76,6 @@
         "工作区",
         "顶部栏",
         "增强"
-      ]
-    },
-    {
-      "source": "repo",
-      "dir": "archive-cleanup",
-      "category": "session",
-      "title": {
-        "en": "Archive cleanup",
-        "zh": "归档清理"
-      },
-      "summary": {
-        "en": "Permanently delete archived sessions from settings to free disk space.",
-        "zh": "在设置里一键永久删除已归档会话，释放磁盘空间。"
-      },
-      "keywords": [
-        "archive",
-        "cleanup",
-        "delete session",
-        "disk space",
-        "归档",
-        "清理",
-        "会话"
       ]
     },
     {

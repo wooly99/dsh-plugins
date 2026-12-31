@@ -1,6 +1,6 @@
 # DSH 插件（小毛毛熊）
 
-个人使用的 DSH 插件合集：4 个自制插件，以及对话回退、Codex 订阅接入、通知提醒和 DSHarness Remote 等第三方插件。KISS模式及其与官方 Standard 的能力对比见[预设说明](kiss-preset/README.md)。
+个人使用的 DSH 插件合集：3 个维护中的自制插件，以及对话回退、Codex 订阅接入、通知提醒和 DSHarness Remote 等第三方插件。KISS模式及其与官方 Standard 的能力对比见[预设说明](kiss-preset/README.md)。已停止维护的「归档清理」已移入[归档目录](archive/README.md)。
 
 <!-- plugins:table:start -->
 | 插件 | 功能 | 版本 | 来源 |
@@ -67,4 +67,4 @@ Windows 开机自启仅适用于 Windows 桌面版。本项目中的版本直接
 
 从固定 Git 提交安装的插件，可在「发现」刷新并点击「更新」。从本地链接切换到远程版时，先卸载本地版，再安装远程版。
 
-测试：`node --test scripts/plugins.test.mjs ui-enhancements/tests/*.test.mjs archive-cleanup/tests/*.test.mjs desktop-autostart/tests/*.test.mjs`。
+测试：`node --test scripts/plugins.test.mjs ui-enhancements/tests/*.test.mjs desktop-autostart/tests/*.test.mjs archive/archive-cleanup/tests/*.test.mjs`。

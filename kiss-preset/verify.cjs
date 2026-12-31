@@ -27,7 +27,11 @@ assert.equal(row.id, 'preset-kiss');
 assert.equal(row.name, '@deepseek-ai/dsh-agent-preset');
 assert.equal(row.config.id, 'kiss');
 assert.equal(row.config.name, 'KISS模式');
-const removed = ['time-context', 'tool-schedule', 'command-goal', 'tool-goal', 'planning', 'delegation', 'tool-todo', 'tool-document', 'tool-plugin-market'];
+const removed = [
+  'progress-updates', 'time-context', 'tool-schedule', 'command-goal', 'tool-goal', 'planning',
+  'delegation', 'tool-subagent-control', 'tool-subagent', 'tool-subagent-fork', 'tool-todo',
+  'tool-document', 'tool-plugin-market',
+];
 const expected = standard.config.plugins.filter(plugin => !removed.includes(plugin.id));
 const plugins = row.config.plugins;
 const contextRow = plugins.at(-1);
