@@ -7,7 +7,7 @@
 |---|---|---|---|
 | [界面小增强](ui-enhancements/README.md) | 一个安装包，三个可分别启停的组件：会话工作区标记、折叠工作区状态、本轮代码差异。 | 1.6.0 | 本仓库 |
 | [KISS模式](kiss-preset/README.md) | 少约束、少干预，极简提速；保留实用工具与 Skills，让模型自主解决问题。 | 1.2.0 | 本仓库 |
-| [对话回退（Rewind）](https://github.com/SiriLee/dsh-rewind#readme) | 在原会话回退到较早的用户消息，可同时还原已跟踪的工作区文件。 | 0.30.3 | npm |
+| [对话回退（Rewind）](https://github.com/SiriLee/dsh-rewind#readme) | 在原会话回退到较早的用户消息，可同时还原已跟踪的工作区文件。 | 0.30.4 | npm |
 | [Codex 订阅接入](https://github.com/WSL043/dsh-codex-subscription) | 使用 ChatGPT / Codex 订阅。 | 3.7.4 | npm |
 | [通知提醒](https://github.com/chromoany/dsh-notify-me#readme) | 需要你操作或后台回复完成时，发送系统通知和提示音，支持外部推送。 | 1.29.1 | npm |
 | [DSHarness Remote（远程访问）](https://github.com/liguobao/ds-harness-remote#readme) | 通过端到端加密连接，从 DSH Go、浏览器或另一台电脑访问这台 DeepSeek Harness 主机。 | 0.7.0 | npm |
@@ -38,7 +38,7 @@
 <!-- plugins:specs:start -->
 - 界面小增强：`git+https://github.com/wooly99/dsh-plugins.git#322114696a1665d2264547b211a0d47f0409aaed&path:/ui-enhancements`
 - KISS模式：`git+https://github.com/wooly99/dsh-plugins.git#322114696a1665d2264547b211a0d47f0409aaed&path:/kiss-preset`
-- 对话回退（Rewind）：`dsh-rewind-plugin@0.30.3`
+- 对话回退（Rewind）：`dsh-rewind-plugin@0.30.4`
 - Codex 订阅接入：`dsh-codex-subscription@3.7.4`
 - 通知提醒：`dsh-notify-me@1.29.1`
 - DSHarness Remote（远程访问）：`ds-harness-remote@0.7.0`
